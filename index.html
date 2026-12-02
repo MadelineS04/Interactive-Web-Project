@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf7f7">
+  <title>Pocket of the Sea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <div class="bubble-layer" id="bubbleLayer" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <p class="eyebrow">A little place to create</p>
+      <h1>Pocket of the Sea</h1>
+      <p class="subtitle">Draw a sea creature and let it find a home in the reef.</p>
+    </header>
+
+    <main class="workspace">
+      <section class="drawing-panel" aria-labelledby="drawingTitle">
+        <div class="panel-heading">
+          <h2 id="drawingTitle">Create your creature</h2>
+        </div>
+
+        <div class="tool-row">
+          <label class="color-control" for="brushColor">
+            <span>Color</span>
+            <input id="brushColor" type="color" value="#397f91" aria-label="Brush color">
+          </label>
+
+          <label class="size-control" for="brushSize">
+            <span>Brush size</span>
+            <input id="brushSize" type="range" min="2" max="32" value="8">
+            <output id="sizeValue" for="brushSize">8</output>
+          </label>
+        </div>
+
+        <div class="tool-row action-row">
+          <button class="tool-button" id="undoButton" type="button">Undo</button>
+          <button class="tool-button" id="eraserButton" type="button" aria-pressed="false">Eraser</button>
+          <button class="tool-button" id="clearButton" type="button">Clear</button>
+          <button class="tool-button add-button" id="addButton" type="button">Add to Reef</button>
+        </div>
+
+        <section class="prompt-card" aria-labelledby="promptTitle">
+          <div class="prompt-copy">
+            <p class="prompt-label" id="promptTitle">Optional drawing prompts</p>
+            <p class="prompt-text" id="promptText" aria-live="polite">Want an idea? Roll for a prompt, or make whatever you like.</p>
+          </div>
+          <button class="prompt-button" id="nextPromptButton" type="button">Roll for an idea <span aria-hidden="true">↻</span></button>
+        </section>
+
+        <div class="canvas-wrap">
+          <div class="canvas-label">Draw your creature</div>
+          <canvas id="drawingCanvas" aria-label="Drawing area. Use a mouse, touch, or stylus to draw your sea creature."></canvas>
+        </div>
+        <p class="canvas-hint" id="canvasHint" aria-live="polite">Your creature will be waiting here until you add it to the reef.</p>
+      </section>
+
+      <section class="reef-panel" aria-labelledby="reefTitle">
+        <div class="reef-heading">
+          <div>
+            <p class="eyebrow">Your underwater world</p>
+            <h2 id="reefTitle">The Reef</h2>
+          </div>
+          <button class="motion-button" id="bubbleToggle" type="button" aria-pressed="true">Bubbles: On</button>
+        </div>
+        <div class="reef-stage" id="reefStage" aria-label="Your reef. Added sea creatures will swim around here.">
+          <img class="reef-art" src="PocketOfTheSeaPlot.webp" alt="An illustrated turquoise tide pool with rocks, sea plants, a shell, and a starfish">
+          <div class="creature-layer" id="creatureLayer"></div>
+          <div class="reef-empty" id="reefEmpty">Your reef is waiting<br>for its first creature!</div>
+        </div>
+        <p class="reef-caption" id="reefCount" aria-live="polite">0 creatures in your reef</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Make something small. Add it to the sea.</span>
+      <span class="footer-shell" aria-hidden="true">◌</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
